@@ -36,10 +36,13 @@ public abstract class GenerationalGCPauseEvent extends GenerationalGCEvent {
         this.heap = heap;
     }
 
+    /**
+     * Records the available pools and derives tenured only when both are present.
+     */
     public void add(MemoryPoolSummary young, MemoryPoolSummary heap) {
         this.add(
                 young,
-                heap.minus(young),
+                heap != null && young != null ? heap.minus(young) : null,
                 heap);
     }
 
